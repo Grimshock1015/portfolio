@@ -43,7 +43,19 @@
   $("#skills").innerHTML = (profile.skills || []).map((group, index) => `<div class="skill-group"><div class="skill-top"><h3>${escape(group.title)}</h3><span>0${index + 1}</span></div><div class="skill-items">${group.items.map(item => `<span>${escape(item)}</span>`).join("")}</div></div>`).join("");
   $("#experience-list").innerHTML = (profile.experience || []).map(item => `<article class="experience-item"><span class="period">${escape(item.period)}</span><h3>${escape(item.title)}</h3><p class="organization">${escape(item.organization)}</p><p class="description">${escape(item.description)}</p><span class="journey-arrow" aria-hidden="true">↗</span></article>`).join("");
   const education = profile.education || {};
-  $(".education-block").innerHTML = `<p class="eyebrow">EDUCATION</p><h3>${escape(education.degree)}</h3><p>${escape(education.institution)}</p><span class="period">${escape(education.period)}</span>${education.distinction ? `<p class="education-distinction">${escape(education.distinction)}</p>` : ""}${(education.additional || []).map(item => `<div class="education-extra"><h3>${escape(item.degree)}</h3><p>${escape(item.institution)}</p><span class="period">${escape(item.period)}</span></div>`).join("")}`;
+  const educationCard = item => {
+    const logo = safeUrl(item.logo, true);
+    return `<article class="education-card${logo ? "" : " education-card-text"}">
+      ${logo ? `<div class="education-logo-plate${item.logoTone === "navy" ? " education-logo-navy" : ""}"><img class="education-logo" src="${escape(logo)}" alt="${escape(item.logoAlt || `${item.institution} logo`)}" width="200" height="80" loading="lazy" decoding="async"></div>` : ""}
+      <div class="education-copy">
+        <div class="education-meta"><span>${escape(item.label || "Education")}</span><span class="period">${escape(item.period)}</span></div>
+        <h3>${escape(item.institution)}</h3>
+        <p class="education-degree">${escape(item.degree)}</p>
+        ${item.distinction ? `<p class="education-award"><span aria-hidden="true">✦</span>${escape(item.distinction)}</p>` : ""}
+      </div>
+    </article>`;
+  };
+  $(".education-block").innerHTML = `<p class="eyebrow">EDUCATION</p><div class="education-cards">${[education, ...(education.additional || [])].map(educationCard).join("")}</div>`;
   if (!education.degree) $(".education-block").hidden = true;
 
   if (!profile.sampleMode) {

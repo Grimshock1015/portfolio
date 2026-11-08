@@ -34,6 +34,8 @@ Then open [the project-path preview](http://127.0.0.1:4173/portfolio/). The prev
 
 ## Update content and appearance
 
+The education section includes original University of Toronto and National University of Singapore logos from their official websites. The reversed [U of T mark](https://www.utoronto.ca/themes/custom/bootstrap_uoft/logo.svg) sits on navy; the [NUS mark](https://www.nus.edu.sg/images/default-source/identity-images/NUS_logo_full-horizontal.jpg) retains its original colors and white clear space. Local copies in `dist/assets/education/` load with the rest of the site. Education entries can specify `logo`, `logoAlt`, `logoTone`, and `label` alongside their existing details.
+
 Edit **`dist/portfolio.js`**. This is the single content file; keep its JavaScript structure when updating profile or project details.
 
 | Content | What to edit |

@@ -31,12 +31,23 @@ window.PORTFOLIO = {
     }
   ],
   education: {
+    label: "Undergraduate studies",
+    logo: "./assets/education/uoft.svg",
+    logoTone: "navy",
+    logoAlt: "University of Toronto logo",
     degree: "Honours BSc · Computer Engineering Specialist Program",
     institution: "University of Toronto",
     period: "2023–2027",
     distinction: "University of Toronto Scholar",
     additional: [
-      { degree: "Exchange Student", institution: "National University of Singapore", period: "2026" }
+      {
+        label: "International exchange",
+        logo: "./assets/education/nus.jpg",
+        logoAlt: "National University of Singapore logo",
+        degree: "Exchange Student",
+        institution: "National University of Singapore",
+        period: "2026"
+      }
     ]
   },
   projects: [
