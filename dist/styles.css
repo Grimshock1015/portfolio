@@ -115,6 +115,12 @@ dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);pad
   .education-logo-navy { print-color-adjust: exact; }
 }
 
+/* Project walkthrough videos use native playback controls. */
+.project-video{margin:28px 0 32px}
+.project-video h3{margin-top:0}
+.project-video video{display:block;width:100%;height:auto;aspect-ratio:20/13;background:#101925;border:1px solid var(--line);border-radius:7px}
+.project-video p{margin-top:12px;font-size:12px;line-height:1.8;color:var(--body)}
+@media print{.project-video{display:none}}
 /* Portrait mobile screenshots retain their full phone layout. */
 .portrait-project-cover{background:#dfefea}.portrait-cover-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:12px;width:min(84%,350px)}.portrait-cover-frames img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 13px 22px #20534a22}.portrait-cover-frames img:first-child{transform:rotate(-7deg) translateY(7px)}.portrait-cover-frames img:nth-child(2){transform:scale(1.07);z-index:1}.portrait-cover-frames img:last-child{transform:rotate(7deg) translateY(7px)}.gallery-portrait .gallery-fullsize{height:min(430px,52vh);min-height:270px;background:var(--soft)}.gallery-portrait .gallery-main-image{height:100%;width:100%;aspect-ratio:auto;object-fit:contain}.gallery-portrait .gallery-thumbnails{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto;padding:3px 3px 17px;scrollbar-width:thin}.gallery-portrait .gallery-thumbnail img{height:90px;aspect-ratio:auto;object-fit:contain}.gallery-portrait .gallery-thumbnail{background:var(--soft)}
 @media(max-width:700px){.portrait-cover-frames{gap:8px}.gallery-portrait .gallery-fullsize{height:min(380px,48vh)}.gallery-portrait .gallery-thumbnail img{height:72px}.gallery-portrait .gallery-thumbnails{gap:6px;grid-template-columns:repeat(7,minmax(48px,1fr))}}

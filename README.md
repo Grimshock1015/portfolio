@@ -2,7 +2,9 @@
 
 A responsive portfolio for recruiters featuring ShenYi (Tommy) Wang's projects, technical contributions, experience, education, skills, and contact links. It uses plain HTML, CSS, and JavaScript. There are no dependencies to install and no build step; `dist/` is the complete website.
 
-The sample identity and project content have been replaced with information from Tommy's résumé and project repositories. Featured projects include ReelMatch, Folio, Pulse, RafflesGo, the Apache Superset Google Sheets export proposal, Planetze, a Global Game Jam prototype, Doodle Jump, and Toronto Safety Index Prediction. Project descriptions distinguish Tommy's contributions from the broader team's work and describe the Superset work as a proposal. The downloadable résumé is included at `dist/assets/tommy-wang-resume.pdf`.
+The sample identity and project content have been replaced with information from Tommy's résumé and project repositories. Featured projects include ReelMatch, Folio, Pulse, RafflesGo, the Apache Superset Google Sheets export extension, Planetze, a Global Game Jam prototype, Doodle Jump, and Toronto Safety Index Prediction. Project descriptions explain Tommy's contributions within team projects. The downloadable résumé is included at `dist/assets/tommy-wang-resume.pdf`.
+
+Superset's entry includes a captioned 28-second video of the November 2026 dashboard export demonstration and three screenshots of the dashboard menu and its exported Google spreadsheet. The demonstration produced 10 chart tabs and an About tab with no skipped charts. The entry links to the open dashboard export PR and identifies the required local Superset deployment and Google OAuth configuration. Its video is hosted with the static site and pauses when the project dialog closes.
 
 ReelMatch's entry includes real screenshots of its personalized discovery interface and benchmark dashboard. Its reported 0.218 versus 0.120 NDCG@10 comparison comes from the [committed 300-user chronological benchmark](https://github.com/Grimshock1015/reelmatch-recommender/blob/main/reports/benchmark.json). The entry distinguishes collaborative ranking quality from the hybrid model's broader catalog coverage. ReelMatch runs locally from its source repository; this static portfolio does not host its API.
 
@@ -54,6 +56,10 @@ To show your actual work, put a screenshot in `dist/assets/`, set a project's `i
 To update the downloadable résumé, replace `dist/assets/tommy-wang-resume.pdf`, or add a new PDF in `dist/assets/` and update `resumeUrl` with its relative path. The résumé link appears when a URL is supplied. Contact and social links are configured for Tommy.
 
 `sampleMode` is set to `false`. Review content changes at a narrow phone width as well as a desktop width. Use only information and achievements that accurately represent Tommy's work.
+
+For a native video player in a project dialog, set `video` to an object with
+`src`, `poster`, and `caption`. Store the MP4 and poster under `dist/assets/`
+and use relative URLs. Playback starts through the visitor's native controls.
 
 You can change colors, typography, spacing, and layout in `dist/styles.css`. Keep the page title, description, and social metadata in `dist/index.html` in sync with profile changes. Interaction code lives in `dist/app.js`.
 

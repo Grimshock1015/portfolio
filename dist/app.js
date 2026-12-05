@@ -132,6 +132,20 @@
     const height = portrait ? 480 : 446;
     return `<section class="project-gallery${portrait ? " gallery-portrait" : ""}" data-gallery-project="${escape(project.id)}" aria-label="${escape(project.title)} screenshots"><p class="eyebrow gallery-heading">${escape(project.galleryLabel || "INSIDE THE GAME")}</p><figure class="gallery-figure"><a class="gallery-fullsize" href="${escape(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open screenshot at full size (opens in a new tab)"><img class="gallery-main-image" src="${escape(item.url)}" alt="${escape(item.alt || item.caption)}" width="${width}" height="${height}"><span class="gallery-expand" aria-hidden="true">↗</span></a><figcaption class="gallery-meta" aria-live="polite"><span class="gallery-caption">${escape(item.caption)}</span><span class="gallery-counter">${index + 1} / ${items.length}</span></figcaption></figure><div class="gallery-thumbnails" role="group" aria-label="Choose a screenshot">${items.map((image, i) => `<button type="button" class="gallery-thumbnail" data-gallery-index="${i}" aria-pressed="${i === index}" aria-label="Show screenshot ${i + 1}: ${escape(image.caption)}"><img src="${escape(image.url)}" alt="" width="${width}" height="${height}" loading="lazy"></button>`).join("")}</div></section>`;
   };
+  const videoHtml = project => {
+    const video = project.video;
+    const url = safeUrl(video?.src, true);
+    if (!url) return "";
+    const poster = safeUrl(video.poster, true);
+    return `<section class="project-video" aria-label="${escape(project.title)} demo video">
+      <h3>Watch the export</h3>
+      <video controls playsinline preload="metadata" aria-label="${escape(project.title)} demonstration"${poster ? ` poster="${escape(poster)}"` : ""}>
+        <source src="${escape(url)}" type="video/mp4">
+        Your browser cannot play this video. <a href="${escape(url)}">Download the demo video</a>.
+      </video>
+      ${video.caption ? `<p>${escape(video.caption)}</p>` : ""}
+    </section>`;
+  };
   $("#dialog-content").addEventListener("click", event => {
     const button = event.target.closest("[data-gallery-index]");
     if (!button) return;
@@ -176,7 +190,7 @@
     const project = projects.find(item => item.id === button.dataset.project);
     if (!project) return;
     const links = [[project.liveLabel || "Visit project", project.liveUrl], [project.sourceLabel || "View source", project.sourceUrl]].filter(([, url]) => safeUrl(url));
-    $("#dialog-content").innerHTML = `${galleryHtml(project)}<div class="dialog-body"><p class="eyebrow">${escape(project.typeLabel || project.category)} / ${escape(project.year || "SELECTED PROJECT")}</p><h2 id="dialog-title">${escape(project.title)}</h2><p class="dialog-subtitle">${escape(project.subtitle)}</p>${tagsHtml(project)}<h3>The idea</h3><p>${escape(project.overview)}</p><h3>${profile.sampleMode ? "Your contribution" : "My contribution"}</h3><ul>${(project.contribution || []).map(item => `<li>${escape(item)}</li>`).join("")}</ul><h3>${escape(project.resultTitle || "What I learned")}</h3><p>${escape(project.learned)}</p>${links.length ? `<div class="dialog-actions">${links.map(([label, url]) => `<a class="text-link" href="${escape(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>`).join("")}</div>` : ""}${profile.sampleMode ? '<div class="dialog-sample-note">ILLUSTRATIVE PROJECT · This concept is sample content. Your real project story, screenshots, and links can take its place.</div>' : ""}</div>`;
+    $("#dialog-content").innerHTML = `${galleryHtml(project)}<div class="dialog-body"><p class="eyebrow">${escape(project.typeLabel || project.category)} / ${escape(project.year || "SELECTED PROJECT")}</p><h2 id="dialog-title">${escape(project.title)}</h2><p class="dialog-subtitle">${escape(project.subtitle)}</p>${tagsHtml(project)}${videoHtml(project)}<h3>The idea</h3><p>${escape(project.overview)}</p><h3>${profile.sampleMode ? "Your contribution" : "My contribution"}</h3><ul>${(project.contribution || []).map(item => `<li>${escape(item)}</li>`).join("")}</ul><h3>${escape(project.resultTitle || "What I learned")}</h3><p>${escape(project.learned)}</p>${links.length ? `<div class="dialog-actions">${links.map(([label, url]) => `<a class="text-link" href="${escape(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>`).join("")}</div>` : ""}${profile.sampleMode ? '<div class="dialog-sample-note">ILLUSTRATIVE PROJECT · This concept is sample content. Your real project story, screenshots, and links can take its place.</div>' : ""}</div>`;
     openDialog($("#project-dialog"));
   });
 
@@ -193,7 +207,10 @@
       const rect = dialog.getBoundingClientRect();
       if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
     });
-    dialog.addEventListener("close", () => { document.body.style.overflow = previousOverflow; });
+    dialog.addEventListener("close", () => {
+      $$("video", dialog).forEach(video => video.pause());
+      document.body.style.overflow = previousOverflow;
+    });
   });
   $(".notice-dismiss").addEventListener("click", () => $("#notice-dialog").close());
 

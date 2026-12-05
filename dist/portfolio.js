@@ -13,7 +13,7 @@ window.PORTFOLIO = {
   intro: "I build practical software across AI, Android, and data. Explore my projects, technical contributions, and experience.",
   about: [
     "I'm ShenYi (Tommy) Wang, a University of Toronto student in the Honours BSc Computer Engineering Specialist Program and a University of Toronto Scholar. My work spans retrieval-augmented generation, Android development, machine learning, and interactive games.",
-    "At GienTech, I worked with a three-person cross-functional team to build a medical-device Q&A prototype grounded in company manuals. My projects include sustainability habit tracking, Toronto neighbourhood safety-index modelling, a 48-hour game jam, and a Google Sheets export proposal for Apache Superset."
+    "At GienTech, I worked with a three-person cross-functional team to build a medical-device Q&A prototype grounded in company manuals. My projects include sustainability habit tracking, Toronto neighbourhood safety-index modelling, a 48-hour game jam, and a Google Sheets export extension for Apache Superset."
   ],
   interests: ["Applied AI", "Android development", "Data modelling", "Interactive storytelling"],
   skills: [
@@ -160,24 +160,37 @@ window.PORTFOLIO = {
     {
       id: "superset",
       title: "Apache Superset",
-      subtitle: "A proposal for direct Google Sheets exports.",
+      subtitle: "Export a dashboard directly into Google Sheets.",
       category: "Engineering",
-      tags: ["Technical design", "Google Sheets", "Celery"],
+      tags: ["Python", "TypeScript", "Google Sheets", "Celery"],
       year: "Oct 2026–Present",
       visual: "superset",
-      typeLabel: "Technical proposal",
-      image: "",
-      imageAlt: "",
-      overview: "Contributed to a technical proposal for direct Google Sheets export from Apache Superset. The proposal extends the existing SQL Lab design to charts, dashboards, and drill results, replacing the proposed workflow's manual CSV/XLSX upload step.",
-      contribution: [
-        "Specified synchronous chart exports and Celery-based dashboard jobs with status polling, with an execution design intended to avoid request timeouts during multi-chart exports.",
-        "Documented integration into extension menus and a spreadsheet structure with one tab per chart.",
-        "Included export metadata in the design to preserve chart context when results are shared."
+      typeLabel: "Team extension · working demo",
+      image: "./assets/superset/dashboard-export.jpg",
+      imageAlt: "Apache Superset's USA Births Names dashboard with Export to Google Sheets selected in the dashboard Download menu.",
+      galleryLabel: "DASHBOARD EXPORT",
+      gallery: [
+        { src: "./assets/superset/dashboard-export.jpg", caption: "Superset dashboard · Export to Google Sheets", alt: "The dashboard Download menu offers Export to Google Sheets alongside the native export formats." },
+        { src: "./assets/superset/google-sheets-about.jpg", caption: "Google Sheets · 10 chart tabs and export metadata", alt: "The exported spreadsheet's About tab lists all 10 charts, their row counts and source links, with no skipped charts." },
+        { src: "./assets/superset/google-sheets-genders.jpg", caption: "Genders by State · query results in Google Sheets", alt: "The Genders by State spreadsheet tab shows dates and separate Boys and Girls columns for each state." }
       ],
-      resultTitle: "Proposal scope",
-      learned: "The proposal covers chart, dashboard, and drill-result exports, including background job status, spreadsheet organisation, and export metadata.",
-      liveUrl: "",
-      sourceUrl: ""
+      video: {
+        src: "./assets/superset/dashboard-export-demo.mp4",
+        poster: "./assets/superset/dashboard-export.jpg",
+        caption: "A 28-second captioned walkthrough of a real dashboard export. All 10 charts were exported, with no skips. Captured in November 2026."
+      },
+      overview: "A team-built extension that sends Apache Superset query results directly to Google Sheets. My dashboard export work builds on the existing SQL Lab and individual-chart paths, creating chart tabs in dashboard order and an About tab with filter context, chart links, row counts, and any skipped charts.",
+      contribution: [
+        "Implemented the dashboard Download action and a private background export task, with status polling and a completion link to the new spreadsheet.",
+        "Carried active native filters into the export and ran chart queries as the requesting Superset user, with permission checks in the worker.",
+        "Addressed review feedback on cancellation, cell budgeting, and user-facing errors, then demonstrated a local Superset and Celery deployment exporting to a real Google account."
+      ],
+      resultTitle: "Verified demo",
+      learned: "The recorded USA Births Names export produced 10 chart tabs plus About, with no skipped charts. The demo ran against a local Superset deployment with the required core extension APIs and Google OAuth configuration. The dashboard extension PR is available for review.",
+      liveUrl: "https://github.com/orion222/superset-google-sheets/pull/13",
+      liveLabel: "View dashboard export PR",
+      sourceUrl: "https://github.com/orion222/superset-google-sheets",
+      sourceLabel: "View team extension"
     },
     {
       id: "planetze",
