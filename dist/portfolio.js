@@ -52,6 +52,27 @@ window.PORTFOLIO = {
   },
   projects: [
     {
+      id: "deep-hedging",
+      title: "Deep Hedging",
+      subtitle: "Training option hedges for changing market conditions.",
+      category: "Data & ML",
+      tags: ["Python", "PyTorch", "Quantitative Finance", "Robust Optimization"],
+      year: "Dec 2026",
+      typeLabel: "University of Toronto research",
+      image: "./assets/deep-hedging/crisis-tail-loss.png",
+      imageAlt: "Pooled average loss in the worst 25% of 62 S&P 500 crisis contracts. Time-weighted CVaR measured 6.419, time-weighted WRAP 4.245, and state-weighted WRAP 4.207 points per 100 opening index points. Lower is better.",
+      overview: "Our team reproduced neural-network hedging baselines from Buehler et al. (2019) and extended WRAP, a method for training hedges against market shifts. We gave more weight to recent market scenarios whose opening conditions resembled the current market in volatility level, volatility trend, and recent returns. We tested the method on simulated price paths and historical S&P 500 option hedges.",
+      contribution: [
+        "Co-authored the technical report with Fan Zhang and Yiqing Irene Huang, documenting the baseline replication, the state-weighted extension, and the experimental results."
+      ],
+      resultTitle: "Historical crisis backtest",
+      learned: "Across 62 crisis-period contracts, the average loss in the worst 25% of outcomes (CVaR at 75%) fell from 6.419 for time-weighted CVaR to 4.245 for time-weighted WRAP and 4.207 for three-feature state-weighted WRAP. These are points per 100 opening index points after trading costs. Most of the pooled improvement came from WRAP training, and results varied by crisis episode.",
+      liveUrl: "https://github.com/TheAnthology/a-technical-report-on-deep-hedging-methods/blob/main/Deep_Hedge_Report.pdf",
+      liveLabel: "Read the report (PDF)",
+      sourceUrl: "https://github.com/TheAnthology/a-technical-report-on-deep-hedging-methods",
+      sourceLabel: "View research code"
+    },
+    {
       id: "reelmatch",
       title: "ReelMatch",
       subtitle: "Movie recommendations with a reason behind every match.",
